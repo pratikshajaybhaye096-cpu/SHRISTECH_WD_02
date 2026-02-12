@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratiksha Jaybhaye | Portfolio</title>
+
+<style>
+:root{
+  --primary:#0ea5e9;
+  --bg:#f0f9ff;
+  --card:#ffffff;
+  --text:#0c4a6e;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* LOGIN PAGE */
+#loginPage{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#0ea5e9,#2563eb);
+}
+
+.login-box{
+  background:white;
+  padding:40px;
+  border-radius:15px;
+  width:300px;
+  text-align:center;
+}
+
+.login-box input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+}
+
+.login-box button{
+  width:100%;
+  padding:10px;
+  background:#0ea5e9;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+/* PORTFOLIO */
+#portfolio{
+  display:none;
+}
+
+nav{
+  background:#0ea5e9;
+  color:white;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+}
+
+nav button{
+  background:white;
+  border:none;
+  padding:5px 10px;
+  cursor:pointer;
+}
+
+header{
+  text-align:center;
+  padding:100px 20px;
+  background:linear-gradient(rgba(14,165,233,0.8),rgba(37,99,235,0.8));
+  color:white;
+}
+
+section{
+  padding:60px 20px;
+  max-width:900px;
+  margin:auto;
+}
+
+.card{
+  background:var(--card);
+  padding:20px;
+  margin:15px 0;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#0c4a6e;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <div class="login-box">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="error" style="color:red;"></p>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<div id="portfolio">
+<nav>
+  <div><b>Pratiksha Jaybhaye</b></div>
+  <button onclick="logout()">Logout</button>
+</nav>
+
+<header>
+  <h1>Pratiksha Jaybhaye</h1>
+  <p>Student | Aspiring Developer</p>
+</header>
+
+<section>
+  <h2>About Me</h2>
+  <div class="card">
+    I am a student with strong interest in Web Development and Programming.
+  </div>
+
+  <h2>Skills</h2>
+  <div class="card">HTML & CSS</div>
+  <div class="card">Python</div>
+
+  <h2>Projects</h2>
+  <div class="card">AI Fake News Detection</div>
+  <div class="card">IoT Traffic Monitoring</div>
+</section>
+
+<footer>
+  © 2026 Pratiksha Jaybhaye
+</footer>
+</div>
+
+<script>
+const ADMIN_USERNAME="pratiksha jaybhaye";
+const ADMIN_PASSWORD="pratu123";
+
+function login(){
+  const user=document.getElementById("username").value;
+  const pass=document.getElementById("password").value;
+
+  if(user===ADMIN_USERNAME && pass===ADMIN_PASSWORD){
+    document.getElementById("loginPage").style.display="none";
+    document.getElementById("portfolio").style.display="block";
+  }else{
+    document.getElementById("error").innerText="Invalid Username or Password";
+  }
+}
+
+function logout(){
+  document.getElementById("portfolio").style.display="none";
+  document.getElementById("loginPage").style.display="flex";
+}
+</script>
+
+</body>
+</html>
